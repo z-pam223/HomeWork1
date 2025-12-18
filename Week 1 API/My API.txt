@@ -1,0 +1,125 @@
+Rest API для сервиса доставки заказов из магазина. Пользователями сервиса являются  клиенты, курьеры.
+В сервисе можно: создать нового пользователя (клиент), создать заказ, получить, обновить данные (например телефон),
+создать пользователя (курьер), переназначить курьера, отменить доставку(полностью, или с возмодность перезаказа).
+
+1. Создание пользователя (клиент)
+
+POST /API/users  HTTP 1.1
+Content-Type: application/json
+{ "name": "Nikita Popkofff"
+  "phone": "+79213330666
+}
+------------------------------------------------------
+HTTP/1.1          201 Created
+Content-Type: application/json
+{"status: "succes"
+ "user_id": 1
+}
+
+2. Создание заказа
+
+POST /API/orders  HTTP/1.1
+Content-Type: application/json
+{"user_id": 1
+ "address": SPB...
+ "items":[
+     {"name": "Milk"
+      "price": 100
+     },
+     {"name": "Bread"
+      "price": 150
+     }
+ ]
+}
+-------------------------------------------------------
+HTTP/1.1           201 Created
+Content-Type: application/json
+{"status": "created"
+ "order_id: 1
+}
+
+
+3.Получение заказа:
+
+GET /API/orders/1    HTTP1.1
+--------------------------------------------------------
+HTTP/1.1           200 OK
+{"user_id": 1
+ "address": SPB...
+ "items":[
+     {"name": "Milk"
+      "price": 100
+     },
+     {"name": "Bread"
+      "price": 150
+     }
+ ]
+}
+
+Получение заказа (ошибка)
+GET /API/orders/535
+---------------------------------------------------------
+HTTP/1.1           404 Not found
+
+
+
+4.Обновить телефон
+PATCH /API/users/1 HTTP/1.1
+Content-Type: application/json
+{ "phone": 79212131212
+}
+---------------------------------------------------------
+HTTP/1.1   200OK
+Content-Type: application/json
+{ "name": "Nikita Popkofff"
+  "phone": 79212131212
+}
+
+
+5. Создать пользователя (курьер)
+POST /API/courers       HTTP/1.1
+Content-Type: application/json
+{"name": "Ahmed"
+ "transport": "bike"
+ "Area": "Nevskiy"
+}
+-----------------------------------------------------------
+HTTP/1.1            201 Created
+Content-Type: application/json
+{courer_id": 12
+}
+
+6. Сформировать доставку
+POST /API/delivers
+Content-Type: application/json
+{"order_id": 10
+ "courer_id": 12
+}
+-------------------------------------------------------------
+HTTP/ 1.1           201 Created
+{"deliver_id": 343
+ "status": "assigned"
+}
+
+
+8. Поменять курьера:
+PATCH /API/delivers/343
+{ "courer_id": 22
+}
+--------------------------------------------------------------
+HTTP/1.1    20OK
+{"order_id": 10
+ "courer_id": 22
+}
+
+
+9. Отменить доставку
+DELETE  /API/Delivers/343        HTTP/1.1
+----------------------------------------------------------------
+HTTP/1.1     200 OK
+
+Либо
+PATCH /API/delivers/343
+{"status": "cancelled"
+}
+
